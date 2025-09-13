@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aplikasi Islami - Advanced</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Aplikasi Islami lengkap: jadwal sholat, hitung mundur, al-qur'an, tasbih, arah kiblat, dark mode.">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📿 Islami - Advanced</div>
+    <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <nav class="navbar">
+    <button class="nav-btn" data-target="home">Home</button>
+    <button class="nav-btn" data-target="jadwal">Jadwal</button>
+    <button class="nav-btn" data-target="quran">Al-Qur'an</button>
+    <button class="nav-btn" data-target="tasbih">Tasbih</button>
+    <button class="nav-btn" data-target="kiblat">Kiblat</button>
+  </nav>
+
+  <main id="main">
+    <section id="home" class="page active">
+      <h2>Selamat datang</h2>
+      <p>Aplikasi Islami all-in-one. Pilih menu untuk mulai.</p>
+    </section>
+
+    <section id="jadwal" class="page">
+      <h2>Jadwal Sholat & Countdown</h2>
+      <div class="card">
+        <p id="lokasiText">Mencari lokasi...</p>
+        <ul id="timings"></ul>
+        <div class="countdown">
+          <strong>Sholat berikutnya:</strong>
+          <div id="nextName">-</div>
+          <div id="countdownTimer">--:--:--</div>
+        </div>
+        <button id="refreshTimes">🔄 Refresh</button>
+      </div>
+    </section>
+
+    <section id="quran" class="page">
+      <h2>Al-Qur'an</h2>
+      <div class="card">
+        <div class="q-controls">
+          <select id="surahSelect"></select>
+          <input id="searchAyat" placeholder="Cari kata di ayat / nomor ayat" />
+          <button id="loadSurah">Load</button>
+        </div>
+        <div id="quranContent">Pilih surah lalu tekan Load.</div>
+      </div>
+    </section>
+
+    <section id="tasbih" class="page">
+      <h2>Tasbih Digital</h2>
+      <div class="card tasbih-card">
+        <div class="modes">
+          <button class="mode-btn active" data-mode="subhanallah">Subhanallah</button>
+          <button class="mode-btn" data-mode="alhamdulillah">Alhamdulillah</button>
+          <button class="mode-btn" data-mode="allahuakbar">Allahu Akbar</button>
+        </div>
+        <div class="counter-display">
+          <div id="modeName">Subhanallah</div>
+          <div id="count">0</div>
+        </div>
+        <div class="tasbih-actions">
+          <button id="increment">Tambah</button>
+          <button id="undo">Undo</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kiblat" class="page">
+      <h2>Arah Kiblat</h2>
+      <div class="card">
+        <p id="kiblatInfo">Tekan "Mulai" untuk menggunakan sensor/kompas.</p>
+        <canvas id="compass" width="300" height="300"></canvas>
+        <div class="kiblat-coords">
+          <div>Posisi: <span id="coords">-</span></div>
+          <div>Arah Kiblat (deg): <span id="qiblaDeg">-</span></div>
+        </div>
+        <button id="startKiblat">Mulai</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Made with ❤️ — Demo app. Untuk produksi, sesuaikan API keys & izin.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
